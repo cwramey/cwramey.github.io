@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1326">
+  <meta name="theme-color" content="#0a1316">
   <meta name="description" content="Case study: Node, a live dispatch view of every contractor and field crew built from Esri Field Maps data, with field edits on the map in 5–20 seconds.">
   <title>Node: Field Crew Tracking | Charles Ramey</title>
   <meta property="og:type" content="article">
@@ -20,7 +20,7 @@
 <body>
   <nav id="nav" class="site-header">
     <div class="nav-inner site-nav-inner">
-      <a class="site-brand" href="index.html">Charles Ramey</a>
+      <a class="site-brand" href="index.html">Charles <span>Ramey</span></a>
       <div class="site-nav-links">
         <a href="index.html" class="nav-item">Home</a>
         <a href="about.html" class="nav-item">About Me</a>
@@ -63,14 +63,14 @@
     </section>
 
     <section class="wrap wrap--narrow stack" style="padding-bottom:64px">
-      <p class="eyebrow">// The problem</p>
+      <p class="eyebrow">The problem</p>
       <h2 class="section-title">The data existed. The view did not.</h2>
       <p class="lead">Multi-state utility and telecom programs hire several contractors, each running dozens of crews. Crews already record installs, repairs, inspections and surveys in Esri Field Maps, so the data sits in ArcGIS Enterprise. Even so, a dispatcher who wants to know who is working, who has gone quiet, or how much a contractor finished in one state this week still has to phone around and merge spreadsheets.</p>
     </section>
 
     <section class="band band--bottom">
       <div class="wrap pad-sm stack stack--lg">
-        <p class="eyebrow">// Engineering challenges</p>
+        <p class="eyebrow">Engineering challenges</p>
         <div class="challenge-grid">
           <div class="challenge"><h3>No shared schema</h3><p>Each contractor's layer names its crew, project, activity and time fields differently.</p></div>
           <div class="challenge"><h3>Read-only access</h3><p>Node never writes to the layers crews edit. It can only poll them for changes.</p></div>
@@ -81,7 +81,7 @@
     </section>
 
     <section class="wrap pad-sm stack">
-      <p class="eyebrow">// Architecture</p>
+      <p class="eyebrow">Architecture</p>
 <pre class="arch-block">Field Maps (tablets) ──► ArcGIS Enterprise hosted feature layers
                                     │  read-only, polled every 15 s (changed records only)
                                     ▼
@@ -101,7 +101,7 @@
     </section>
 
     <section class="wrap wrap--narrow stack" style="padding-bottom:64px">
-      <p class="eyebrow">// Capabilities</p>
+      <p class="eyebrow">Capabilities</p>
       <ul class="result-list result-list--roomy">
         <li><b>Contractor and crew tracking.</b> Compare contractors, then drill into one crew's day: timeline, route and output.</li>
         <li><b>Layer onboarding.</b> Node suggests which fields hold crew, contractor, project, activity and time, and asks only about matches it is unsure of.</li>
@@ -115,7 +115,7 @@
 
     <section class="band">
       <div class="wrap pad-sm stack stack--lg">
-        <p class="eyebrow">// Screenshots</p>
+        <p class="eyebrow">Screenshots</p>
         <div class="shot-grid">
           <figure class="shot"><a href="assets/screenshots/demos/node/01-overview.webp" target="_blank" rel="noopener"><img src="assets/screenshots/demos/node/01-overview.webp" alt="Overview at midday: live crew map, status counts, crew cards and reports by hour." loading="lazy" width="1152"></a><figcaption>Overview at midday: live crew map, status counts, crew cards and reports by hour.</figcaption></figure>
           <figure class="shot"><a href="assets/screenshots/demos/node/02-region-filter.webp" target="_blank" rel="noopener"><img src="assets/screenshots/demos/node/02-region-filter.webp" alt="Region filter: dispatch narrowed to the East region’s crews." loading="lazy" width="1152"></a><figcaption>Region filter: dispatch narrowed to the East region’s crews.</figcaption></figure>
@@ -127,7 +127,7 @@
     </section>
 
     <section class="wrap wrap--narrow pad-sm stack" style="gap:12px">
-      <p class="eyebrow">// Measured impact</p>
+      <p class="eyebrow">Measured impact</p>
       <div class="impact-rows">
         <div class="impact-row"><span>Field edit to dispatch map</span><span>5–20 s typical</span></div>
         <div class="impact-row"><span>Source polling / status refresh</span><span>15 s / 30 s</span></div>
@@ -143,7 +143,7 @@
     </nav>
   </main>
 
-  <footer class="site-footer"><div class="site-footer-inner"><p class="site-footer-copy">© 2026 Charles Ramey. Engineering for Geospatial Precision.</p></div></footer>
+  <footer class="site-footer"><div class="site-footer-inner"><p class="site-footer-copy">© 2026 Charles Ramey · Engineering for geospatial precision.</p><a class="site-footer-top" href="#top">Back to top ↑</a></div></footer>
   <script type="module" src="demos/sandbox.js"></script>
 </body>
 </html>

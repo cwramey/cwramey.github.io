@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1326">
+  <meta name="theme-color" content="#0a1316">
   <meta name="description" content="Case study: the Fiber Route Conflict Analyzer checks fiber routes against live FeatureServer layers and cut permit prep from 2–3 days to under an hour across 1,000+ routes.">
   <title>Fiber Route Conflict Analyzer | Charles Ramey</title>
   <meta property="og:type" content="article">
@@ -20,7 +20,7 @@
 <body>
   <nav id="nav" class="site-header">
     <div class="nav-inner site-nav-inner">
-      <a class="site-brand" href="index.html">Charles Ramey</a>
+      <a class="site-brand" href="index.html">Charles <span>Ramey</span></a>
       <div class="site-nav-links">
         <a href="index.html" class="nav-item">Home</a>
         <a href="about.html" class="nav-item">About Me</a>
@@ -63,14 +63,14 @@
     </section>
 
     <section class="wrap wrap--narrow stack" style="padding-bottom:64px">
-      <p class="eyebrow">// The problem</p>
+      <p class="eyebrow">The problem</p>
       <h2 class="section-title">Days of map review per route</h2>
       <p class="lead">A proposed fiber route can cross dozens of jurisdictions and hundreds of features, and every crossing type sets which permit applies and who issues it. Reviewers worked through each route by hand on a map, layer by layer, and one route took 2–3 days. Missed crossings surfaced late, when they were most expensive.</p>
     </section>
 
     <section class="band band--bottom">
       <div class="wrap pad-sm stack stack--lg">
-        <p class="eyebrow">// Engineering challenges</p>
+        <p class="eyebrow">Engineering challenges</p>
         <div class="challenge-grid">
           <div class="challenge"><h3>Unreliable sources</h3><p>FeatureServers rate-limit, page results, time out, and change schemas without notice.</p></div>
           <div class="challenge"><h3>Mixed inputs</h3><p>KML, KMZ, GeoJSON or zipped Shapefiles, in whatever CRS the designer used. Archives need guarding against unsafe paths.</p></div>
@@ -81,7 +81,7 @@
     </section>
 
     <section class="wrap pad-sm stack">
-      <p class="eyebrow">// Architecture</p>
+      <p class="eyebrow">Architecture</p>
 <pre class="arch-block">Route file (KML/KMZ/GeoJSON/SHP)
         │  loaders: format detection, archive safety, CRS normalization
         ▼
@@ -104,7 +104,7 @@
     </section>
 
     <section class="wrap wrap--narrow stack" style="padding-bottom:64px">
-      <p class="eyebrow">// Technical implementation</p>
+      <p class="eyebrow">Technical implementation</p>
       <ul class="result-list result-list--roomy">
         <li><b>Ingestion.</b> One loader per format behind a shared base class. Archive handling rejects unsafe paths, and every route is normalized to one projected CRS before any measurement.</li>
         <li><b>FeatureServer client.</b> Discovers child layers and queries them in parallel, pages with resultOffset and an objectIds fallback, retries transient failures with backoff, and caches responses on disk with a TTL.</li>
@@ -117,7 +117,7 @@
 
     <section class="band">
       <div class="wrap pad-sm stack stack--lg">
-        <p class="eyebrow">// Screenshots</p>
+        <p class="eyebrow">Screenshots</p>
         <div class="shot-grid">
           <figure class="shot"><a href="assets/screenshots/demos/fiber-route/01-overview.webp" target="_blank" rel="noopener"><img src="assets/screenshots/demos/fiber-route/01-overview.webp" alt="Overview: Route B analyzed, with risk-coloured crossings, permit corridors, stats and data-quality notes." loading="lazy" width="1152"></a><figcaption>Overview: Route B analyzed, with risk-coloured crossings, permit corridors, stats and data-quality notes.</figcaption></figure>
           <figure class="shot"><a href="assets/screenshots/demos/fiber-route/02-pick-route.webp" target="_blank" rel="noopener"><img src="assets/screenshots/demos/fiber-route/02-pick-route.webp" alt="Pick a route: preset routes over roads, DOT highway, rail, river, pipeline and parcel layers." loading="lazy" width="1152"></a><figcaption>Pick a route: preset routes over roads, DOT highway, rail, river, pipeline and parcel layers.</figcaption></figure>
@@ -129,7 +129,7 @@
     </section>
 
     <section class="wrap wrap--narrow pad-sm stack" style="gap:12px">
-      <p class="eyebrow">// Measured impact</p>
+      <p class="eyebrow">Measured impact</p>
       <div class="impact-rows">
         <div class="impact-row"><span>Routes analyzed</span><span>1,000+</span></div>
         <div class="impact-row"><span>Route-miles analyzed (estimate)</span><span>~10,000</span></div>
@@ -146,7 +146,7 @@
     </nav>
   </main>
 
-  <footer class="site-footer"><div class="site-footer-inner"><p class="site-footer-copy">© 2026 Charles Ramey. Engineering for Geospatial Precision.</p></div></footer>
+  <footer class="site-footer"><div class="site-footer-inner"><p class="site-footer-copy">© 2026 Charles Ramey · Engineering for geospatial precision.</p><a class="site-footer-top" href="#top">Back to top ↑</a></div></footer>
   <script type="module" src="demos/sandbox.js"></script>
 </body>
 </html>

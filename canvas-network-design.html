@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1326">
+  <meta name="theme-color" content="#0a1316">
   <meta name="description" content="Case study: Canvas, a browser-based CAD/GIS network design tool that cut design time 25% and generates the bill of materials, splice diagrams and traces for up to 40 designers.">
   <title>Canvas: Network Design Surface | Charles Ramey</title>
   <meta property="og:type" content="article">
@@ -20,7 +20,7 @@
 <body>
   <nav id="nav" class="site-header">
     <div class="nav-inner site-nav-inner">
-      <a class="site-brand" href="index.html">Charles Ramey</a>
+      <a class="site-brand" href="index.html">Charles <span>Ramey</span></a>
       <div class="site-nav-links">
         <a href="index.html" class="nav-item">Home</a>
         <a href="about.html" class="nav-item">About Me</a>
@@ -63,14 +63,14 @@
     </section>
 
     <section class="wrap wrap--narrow stack" style="padding-bottom:64px">
-      <p class="eyebrow">// The problem</p>
+      <p class="eyebrow">The problem</p>
       <h2 class="section-title">Every hand-off was a chance to drift</h2>
       <p class="lead">Fiber design work moved between AutoCAD, ArcGIS Pro, Katapult, spreadsheets and separate QC checklists. A designer re-drew reference geometry from CAD, a reviewer marked up a PDF, and someone built the bill of materials, splice diagrams and fiber traces by hand. Every hand-off was a chance for the design and the GIS record to drift apart.</p>
     </section>
 
     <section class="band band--bottom">
       <div class="wrap pad-sm stack stack--lg">
-        <p class="eyebrow">// Engineering challenges</p>
+        <p class="eyebrow">Engineering challenges</p>
         <div class="challenge-grid">
           <div class="challenge"><h3>CAD and GIS in one place</h3><p>DWG, DXF, GeoPackage, File Geodatabase, DBF, KML and Katapult jobs on one map, in the right CRS.</p></div>
           <div class="challenge"><h3>Desktop-grade editing</h3><p>Snapping, vertex editing, transforms, copy-parallel and dimensioning behind an undo stack.</p></div>
@@ -81,7 +81,7 @@
     </section>
 
     <section class="wrap pad-sm stack">
-      <p class="eyebrow">// Architecture</p>
+      <p class="eyebrow">Architecture</p>
 <pre class="arch-block">Browser (React + ArcGIS Maps SDK for JS)
    design canvas · editing engine (command stack) · QC tools · labels · print · redlines
         │  /api (same origin)
@@ -100,7 +100,7 @@ GDAL + LibreDWG (file ingest, CRS detection and reprojection)</pre>
     </section>
 
     <section class="wrap wrap--narrow stack" style="padding-bottom:64px">
-      <p class="eyebrow">// Capabilities</p>
+      <p class="eyebrow">Capabilities</p>
       <ul class="result-list result-list--roomy">
         <li><b>One design surface.</b> Import, draw, check, label, print and submit without leaving the app.</li>
         <li><b>Automated network outputs.</b> Bill of materials with configurable cost rates, splice diagrams and fiber traces, generated from the design. Review is the only manual step.</li>
@@ -114,7 +114,7 @@ GDAL + LibreDWG (file ingest, CRS detection and reprojection)</pre>
 
     <section class="band">
       <div class="wrap pad-sm stack stack--lg">
-        <p class="eyebrow">// Screenshots</p>
+        <p class="eyebrow">Screenshots</p>
         <div class="shot-grid">
           <figure class="shot"><a href="assets/screenshots/demos/canvas/01-overview.webp" target="_blank" rel="noopener"><img src="assets/screenshots/demos/canvas/01-overview.webp" alt="Overview: the job map, splice closure SC-01 and the fiber-by-fiber splice tray." loading="lazy" width="1152"></a><figcaption>Overview: the job map, splice closure SC-01 and the fiber-by-fiber splice tray.</figcaption></figure>
           <figure class="shot"><a href="assets/screenshots/demos/canvas/02-fiber-trace.webp" target="_blank" rel="noopener"><img src="assets/screenshots/demos/canvas/02-fiber-trace.webp" alt="Fiber trace: a drop traced end to end back to the CO, with every hop listed." loading="lazy" width="1152"></a><figcaption>Fiber trace: a drop traced end to end back to the CO, with every hop listed.</figcaption></figure>
@@ -126,7 +126,7 @@ GDAL + LibreDWG (file ingest, CRS detection and reprojection)</pre>
     </section>
 
     <section class="wrap wrap--narrow pad-sm stack" style="gap:12px">
-      <p class="eyebrow">// Measured impact</p>
+      <p class="eyebrow">Measured impact</p>
       <div class="impact-rows">
         <div class="impact-row"><span>Overall design time</span><span>−25%</span></div>
         <div class="impact-row"><span>BOM, splice diagram and trace preparation</span><span>−90%</span></div>
@@ -142,7 +142,7 @@ GDAL + LibreDWG (file ingest, CRS detection and reprojection)</pre>
     </nav>
   </main>
 
-  <footer class="site-footer"><div class="site-footer-inner"><p class="site-footer-copy">© 2026 Charles Ramey. Engineering for Geospatial Precision.</p></div></footer>
+  <footer class="site-footer"><div class="site-footer-inner"><p class="site-footer-copy">© 2026 Charles Ramey · Engineering for geospatial precision.</p><a class="site-footer-top" href="#top">Back to top ↑</a></div></footer>
   <script type="module" src="demos/sandbox.js"></script>
 </body>
 </html>

@@ -1,17 +1,19 @@
+/* Site header and footer, shared by every page. Tokens come from styles.css :root. */
 .site-header {
   position: sticky !important;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid rgba(62, 72, 79, 0.72);
-  background: rgba(6, 14, 32, 0.88);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(10, 19, 22, 0.85) !important;
   backdrop-filter: blur(14px);
 }
 
 .site-nav-inner {
   width: 100%;
-  max-width: 1200px !important;
-  min-height: 64px !important;
+  max-width: 1160px !important;
+  min-height: 66px !important;
   padding: 0 24px !important;
+  gap: 24px !important;
   display: flex;
   align-items: center;
 }
@@ -21,27 +23,61 @@
 }
 
 .site-brand {
+  display: flex;
+  align-items: center;
+  white-space: pre;
   margin-right: auto;
   color: var(--text);
-  font: 700 1.25rem/1.4 var(--display);
+  font: 700 16px/1.4 var(--body);
+}
+
+.site-brand::before {
+  content: '';
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-right: 12px;
+  border-radius: 10px;
+  background: var(--accent-soft) center / 18px 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2347cfc9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+}
+
+.site-brand span {
+  color: var(--blue);
+}
+
+.site-brand:hover {
+  color: var(--text);
 }
 
 .site-nav-links {
   display: flex;
-  align-items: stretch;
-  gap: 30px;
+  align-items: center;
+  gap: 4px;
 }
 
 .site-nav-links .nav-item {
-  padding: 24px 0 20px !important;
-  font: 600 13px/1 var(--mono) !important;
-  letter-spacing: 0.04em !important;
+  padding: 8px 14px !important;
+  border: 0 !important;
+  border-radius: 999px;
+  color: #d8d0c3 !important;
+  font: 600 14.5px/1.2 var(--body) !important;
+  letter-spacing: 0 !important;
+  transition: background 0.2s, color 0.2s;
+}
+
+.site-nav-links .nav-item:hover {
+  color: var(--blue) !important;
+}
+
+.site-nav-links .nav-item.active {
+  background: var(--accent-soft);
+  color: var(--blue) !important;
 }
 
 .site-contact {
-  margin-left: 30px;
-  min-height: 0;
-  padding: 10px 17px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14.5px;
 }
 
 .site-footer {
@@ -49,52 +85,38 @@
   max-width: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid rgba(62, 72, 79, 0.45);
-  background: var(--lowest);
+  border-top: 0;
+  background: transparent;
 }
 
 .site-footer-inner {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1160px;
   margin: auto;
-  padding: 56px 24px;
+  padding: 0 24px 48px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 32px;
-}
-
-.site-footer-copy {
-  margin: 0;
-  color: var(--muted);
-  font: 16px/1.5 var(--body);
-  text-align: center;
-}
-
-.project-detail + footer:not(.site-footer) {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid rgba(62, 72, 79, 0.45);
-  background: var(--lowest);
-  display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 32px;
+  gap: 12px 32px;
 }
 
-.project-detail + footer:not(.site-footer)::before {
-  content: '© 2026 Charles Ramey. Engineering for Geospatial Precision.';
-  max-width: 1200px;
-  margin-left: max(24px, calc((100% - 1200px) / 2));
-  padding: 56px 0;
+.site-footer-inner::before {
+  content: '';
+  flex: 1 0 100%;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer-copy,
+.site-footer-top {
+  margin: 0;
   color: var(--muted);
-  font: 16px/1.8 var(--body);
+  font: 14px/1.5 var(--body);
 }
 
-.project-detail + footer:not(.site-footer) > p:first-child {
-  display: none;
+.site-footer-top:hover {
+  color: var(--blue);
 }
 
 @media (max-width: 760px) {
@@ -103,39 +125,16 @@
     padding: 0 16px !important;
   }
 
-  .site-brand {
-    font-size: 1rem;
-  }
-
   .site-nav-links {
     display: none;
   }
 
   .site-contact {
-    margin-left: 0;
-    padding: 9px 11px;
-    font-size: 10px;
+    padding: 0 14px;
+    font-size: 13px;
   }
 
   .site-footer-inner {
-    padding: 38px 16px;
-    align-items: center;
-    flex-direction: column;
+    padding: 0 16px 36px;
   }
-
-  .site-footer-copy {
-    font-size: 14px;
-  }
-
-  .project-detail + footer:not(.site-footer) {
-    display: block;
-  }
-
-  .project-detail + footer:not(.site-footer)::before {
-    display: block;
-    margin: 0;
-    padding: 38px 16px 16px;
-    font-size: 14px;
-  }
-
 }

@@ -39,9 +39,9 @@
 .contact-card,
 .contact-form,
 .contact-status {
-  border: 1px solid rgba(62, 72, 79, 0.72);
-  border-radius: 7px;
-  background: rgba(30, 41, 59, 0.92);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);
+  background: rgba(255,255,255,.045);
 }
 
 .contact-card {
@@ -55,7 +55,7 @@
   position: absolute;
   top: -18px;
   right: -9px;
-  color: rgba(148, 163, 184, 0.06);
+  color: rgba(160,181,189,0.06);
   font: 800 8rem/1 var(--display);
   transform: rotate(-42deg);
 }
@@ -99,7 +99,7 @@
 
 .contact-card dd {
   margin: 5px 0 0 24px;
-  color: #cbd5e1;
+  color: #c9d6db;
   font-size: 0.98rem;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .contact-status span {
-  color: #aebbd0;
+  color: var(--muted);
 }
 
 .contact-form {
@@ -135,7 +135,7 @@
 
 .contact-form label {
   display: block;
-  color: #aebbd0;
+  color: var(--muted);
   font: 700 10px/1.4 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -152,10 +152,10 @@
 .contact-form textarea {
   width: 100%;
   margin-top: 8px;
-  border: 1px solid rgba(62, 72, 79, 0.72);
+  border: 1px solid rgba(255,255,255,.12);
   border-radius: 2px;
   outline: none;
-  background: rgba(11, 19, 38, 0.72);
+  background: rgba(10,19,22,0.72);
   color: var(--text);
   font: 0.95rem/1.4 var(--body);
 }
@@ -176,7 +176,7 @@
 .contact-form select:focus,
 .contact-form textarea:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+  box-shadow: 0 0 0 3px rgba(71,207,201,0.1);
 }
 
 .contact-submit {
